@@ -1,0 +1,32 @@
+Upon launching, OpenFin processes will join or initiate a full duplex connection to a mesh network of peer runtimes.
+
+The mesh will provide location transparency and migration transparency by means of a self healing distributed hash table.
+
+Any given runtime will be connected to N peers and local Map EM of know and unique entity keys and their location on the network, in the case of delivery failure the map will try to self heal and eventually fail if this entity is no longer present in the network (Application or connection close).
+
+Joining the runtime Mesh will involve leveraging the existing [Port Discovery protocol](https://github.com/openfin/runtime-core/wiki/Port-Discovery-Protocol) with small changes to allow peer runtimes to subscribe to Port Discovery Messages.
+
+Example of Runtime B joining an existing Runtime Mesh:
+
+| Runtime   | Action                                                    |
+|:----------|:----------------------------------------------------------|
+| Runtime B | Publishes port discovery information                      |
+| Runtime A | Uses port discovery message to connect directly Runtime B |
+| Runtime A | Adds Runtime B to its ResolveK(K) Map                     |
+| Runtime A | Publishes port discovery information                      |
+| Runtime B | Uses port discovery message to connect directly Runtime A |
+| Runtime B | Adds Runtime A to its ResolveK(K) Map                     |
+
+API Messages will be routed to the correct Runtime, internally the remote API will be utilized through a facade, allowing calls to remote and local objects to be transparent.
+Example of an API message routed in a Runtime Mesh:
+
+| Runtime   | Action                                |
+|:----------|:--------------------------------------| 
+| Runtime A | Gets API call X for entityKey         |
+| Runtime A | ResolveK(entetiKey)                   |
+| Runtime B | Respond with Runtime B Address        |
+| Runtime A | Creates route map for entityKey       |
+| Runtime A | Routes API call x to Runtime B        |
+| Runtime B | Executes x on entityKey               |
+| Runtime A | Routes response to original requester |
+
