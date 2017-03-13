@@ -8,14 +8,14 @@ Joining the runtime Mesh will involve leveraging the existing [Port Discovery pr
 
 Example of Runtime B joining an existing Runtime Mesh:
 
-| Runtime   | Action                                                    |
-|:----------|:----------------------------------------------------------|
-| Runtime B | Publishes port discovery information                      |
-| Runtime A | Uses port discovery message to connect directly Runtime B |
-| Runtime A | Adds Runtime B to its ResolveK(K) Map                     |
-| Runtime A | Publishes port discovery information                      |
-| Runtime B | Uses port discovery message to connect directly Runtime A |
-| Runtime B | Adds Runtime A to its ResolveK(K) Map                     |
+| Runtime   | Action                                                       |
+|:----------|:-------------------------------------------------------------|
+| Runtime B | Publishes port discovery information                         |
+| Runtime A | Uses port discovery message to connect directly to Runtime B |
+| Runtime A | Adds Runtime B to its ResolveK(K) Map                        |
+| Runtime A | Publishes port discovery information                         |
+| Runtime B | Uses port discovery message to connect directly to Runtime A |
+| Runtime B | Adds Runtime A to its ResolveK(K) Map                        |
 
 API Messages will be routed to the correct Runtime, internally the remote API will be utilized through a facade, allowing calls to remote and local objects to be transparent.
 Example of an API message routed in a Runtime Mesh:
@@ -23,7 +23,7 @@ Example of an API message routed in a Runtime Mesh:
 | Runtime   | Action                                |
 |:----------|:--------------------------------------| 
 | Runtime A | Gets API call X for entityKey         |
-| Runtime A | ResolveK(entetiKey)                   |
+| Runtime A | ResolveK(entityKey)                   |
 | Runtime B | Respond with Runtime B Address        |
 | Runtime A | Creates route map for entityKey       |
 | Runtime A | Routes API call x to Runtime B        |
