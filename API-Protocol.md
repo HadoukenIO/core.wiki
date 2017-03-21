@@ -1,12 +1,14 @@
 ## Protocol
-### Requesting entity to Runtime core:
+The OpenFin core exposes functionality and data via the protocol described below.
+
+### API Request Object:
 | Name | Type | Description |
 | :-------------------- | :------------ | :-----------: |
 | action | string | Specifies the action taken. |
 | messageId | number | Is used by the Ack mechanism to correlate that API call. |
 | payload | object | arguments passed to the remote function. |
 
-### Runtime core to External connection:
+### API Response Object:
 | Name | Type | Description |
 | :-------------------- | :------------ | :-----------: |
 | action | string | Specifies the action taken, in the case of a response it will be "ack". |
@@ -20,7 +22,7 @@
 
 
 
-### Sample exchange successful
+### Sample successful exchange
 ##### Requesting entity:
 ``` javascript
 OnOutgoingMessage
@@ -34,7 +36,7 @@ OnOutgoingMessage
 }
 ```
 
-##### Runtime Core:
+##### Response from OpenFin Core:
 ``` javascript
 {
   "action": "ack",
@@ -53,7 +55,7 @@ OnOutgoingMessage
 }
 ```
 
-### Sample exchange successful
+### Sample unsuccessful exchange 
 ##### Requesting entity:
 ``` javascript
 {
@@ -65,7 +67,7 @@ OnOutgoingMessage
 }
 ```
 
-##### Runtime Core:
+##### Response from OpenFin Core:
 ``` javascript
 {
     "action": "ack",
@@ -83,14 +85,15 @@ OnOutgoingMessage
 ```
 
 ## Events
+Below we will describe the protocol around consuming OpenFin core events.
 
-### Request to be notified on Runtime events by constructing a "subscribe-to-desktop-event" API request with the following payload:
+### Request to be notified on OpenFin core events by constructing a "subscribe-to-desktop-event" API request with the following payload:
 | Name | Type | Description |
 | :-------------------- | :------------ | :-----------: |
 | topic | string | Specifies the topic of the event |
 | type | string | Specifies the event type |
 
-### Runtime events will produce a "process-desktop-event" API message with the following payload:
+### OpenFin core events will produce a "process-desktop-event" API message with the following payload:
 | Name | Type | Description |
 | :-------------------- | :------------ | :-----------: |
 | topic | string | Specifies the topic of the event |
@@ -131,3 +134,4 @@ OnOutgoingMessage
     "uuid": "closed-apps-uuid"
   }
 }
+```
