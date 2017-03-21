@@ -1,4 +1,4 @@
-## External Connection "Auth" Workflow: 
+## External connection "Auth" workflow: 
 
 | Action | Message source | Description |
 | :-------------------- | :------------ | :-----------: |
@@ -9,7 +9,7 @@
 
 
 ### Sample exchange
-##### ExtenalConnection:
+##### Extenal connection:
 ``` javascript
 {
   "action": "request-external-authorization",
@@ -22,7 +22,7 @@
 }
 
 ```
-##### Runtime Core:
+##### OpenFin core:
 ``` javascript
 {
   "action": "external-authorization-response",
@@ -33,7 +33,7 @@
 }
 ```
 
-##### ExtenalConnection:
+##### Extenal connection:
 ``` javascript
 {
   "action": "request-authorization",
@@ -44,7 +44,7 @@
 }
 ```
 
-##### Runtime Core:
+##### OpenFin core:
 ``` javascript
 {
   "action": "authorization-response",
@@ -56,7 +56,7 @@
 
 ### Inter Application Protocol
 
-#### External Connection Subscribe
+#### External connection subscribe:
 ```javascript
 {
     action: 'subscribe',
@@ -71,7 +71,7 @@
 }
 ```
 
-#### Ack From Runtime
+#### Ack payload from OpenFin core:
 ```js
 {
     action: 'ack',
@@ -83,7 +83,7 @@
 
 ```
 
-#### Example Publication From Runtime
+#### Example message from OpenFin core:
 ```js
 {
     action: 'process-message',
