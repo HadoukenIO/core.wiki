@@ -9,7 +9,7 @@
 
 
 ### Sample exchange
-##### Extenal connection:
+##### External connection:
 ``` javascript
 {
   "action": "request-external-authorization",
@@ -33,7 +33,7 @@
 }
 ```
 
-##### Extenal connection:
+##### External connection:
 ``` javascript
 {
   "action": "request-authorization",
