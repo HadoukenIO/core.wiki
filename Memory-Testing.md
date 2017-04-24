@@ -3,12 +3,11 @@
 1. [Basic Memory Assessment](#BasicMemoryAssessment)
 1. [Listeners And Subscriptions](#ListenersAndSubscriptions)
 1. [Long Running Tests](#LongRunningTests)
-1. [What Is A Leak?](#WhatIsALeak)
 1. [So I Found A Leak...](#SoIFoundALeak)
-   * Things to look out for 
 1. [Future Improvements](#FutureImprovements)
 
 ## So What Is A Leak? <a name="SoWhatIsALeak"></a>
+Ideally any unwanted unreleased memory should be considered a leak. Realistically, due to variance in the tooling and imprecise measurements, "very close to no growth" is generally considered acceptable. For example, because we currently cannot snapshot the core (dev tools issues), we must rely on longer running tests to establish that memory grown is acceptable. A few MBs over long periods of time are OK, as long it plateaus in a reasonable range, its the unbounded growth that needs to be treated as a serious issue.
 
 ## Basic Memory Assessment<a name="BasicMemoryAssessment"></a>
 * Start with an empty app and open the dev tools. 
@@ -107,9 +106,8 @@ Smaller leaks (such as strings in maps not being cleaned up, functions that do n
 
 Repeat the above with Applications and Notifications
 
+## So I found a leak... <a name="SoIFoundALeak"></a>
 
-
-## So I found a leak... 
 
 
 ## Ricardo Object / testing script 
@@ -118,4 +116,5 @@ Note the 2 windows instances (we 'allocate' a window)
 
 
 ## Future automation
+There are projects that may enable us to automate these, ideally this is done 
  
