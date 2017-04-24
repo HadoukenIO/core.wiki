@@ -107,14 +107,13 @@ Smaller leaks (such as strings in maps not being cleaned up, functions that do n
 Repeat the above with Applications and Notifications
 
 ## So I found a leak... <a name="SoIFoundALeak"></a>
+Investigate a bit. Can you identify the source using the [3 snapshot technique](https://addyosmani.com/blog/taming-the-unicorn-easing-javascript-memory-profiling-in-devtools/) or similar? Raise the issue with the team. **MAJOR LEAKS ARE RELEASE BLOCKERS**
 
 
+## Future Improvements <a name="FutureImprovements"></a>
+There are projects that may enable us to automate these, ideally this becomes an automated part of our dev process. 
 
-## Ricardo Object / testing script 
-Because the profiler is constructor based... 
-Note the 2 windows instances (we 'allocate' a window) 
+If you can think of any improvements to the process, please add to this doc / discuss with the team. 
 
-
-## Future automation
-There are projects that may enable us to automate these, ideally this is done 
+Everyone should keep memory leaks top of mind when adding / editing / reviewing code. For example: If you add a listener anywhere ensure that it will be released when no longer needed. If you making references to remote windows, ensure that you are cleaning the ref when the window closes. 
  
