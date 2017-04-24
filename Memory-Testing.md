@@ -1,7 +1,16 @@
 # Procedure For Memory Testing
-[Basic Memory Assessment](#BasicMemoryAssessment)
+1. [So What Is A Leak?](#SoWhatIsALeak)
+1. [Basic Memory Assessment](#BasicMemoryAssessment)
+1. [Listeners And Subscriptions](#ListenersAndSubscriptions)
+1. [Long Running Tests](#LongRunningTests)
+1. [What Is A Leak?](#WhatIsALeak)
+1. [So I Found A Leak...](#SoIFoundALeak)
+   * Things to look out for 
+1. [Future Improvements](#FutureImprovements)
 
-<a name="BasicMemoryAssessment"></a>## Basic Memory Assessment
+## So What Is A Leak? <a name="SoWhatIsALeak"></a>
+
+## Basic Memory Assessment<a name="BasicMemoryAssessment"></a>
 * Start with an empty app and open the dev tools. 
 * From the Profile tab select Take Heap Snapshot. This will implicitly trigger a garbage collection event then take a heap snapshot. ![dev-tools image](images/dev-tools.png). 
 * Take note of the memory usage in the browser / gup process ([process explorer](https://technet.microsoft.com/en-us/sysinternals/processexplorer.aspx) works well for this) ![dev-tools image](images/proc-exp.png). 
@@ -26,7 +35,47 @@ while (numWins--) {
 * Take another snapshot and ensure that the memory approximately back to the original snapshot.  ![dev-tools image](images/dev-tools-after-closed.PNG)
 * Check the browser / gpu at this time as well. 
 
-## Listeners and subscriptions
+If all is well, repeat the prior test substituting Applications for Windows: 
+````js
+var numApps = 10;
+var apps = [];
+
+while (numApps--) {
+    let app = new fin.desktop.Application({
+        name: '' + numApps,
+        uuid: '' + numApps,
+        autoShow: true,
+        url: location.href
+    }, () => {
+        app.run(() => {
+            apps.push(app);
+            console.log('app created');
+        })
+    })
+}
+
+// take measurement 
+
+apps.forEach(app => app.close())
+````
+
+Then again but with Notifications:
+
+````js
+// take measurement 
+
+while (notesNum--) {
+    // the notes will close themselves 
+    new fin.desktop.Notification({
+        timeout: 1000,
+        url: location.href
+    });
+}
+
+// take measurement after all closed 
+````
+
+## Listeners And Subscriptions <a name="ListenersAndSubscriptions"></a>
 If all is well at this point, the next thing to look at is our InterApplicationBus and event listeners. 
 
 * In a similar fashion to the preceding tests record a baseline measurement. 
@@ -49,11 +98,16 @@ var parent = fin.desktop.Window.wrap(uuid, uuid);
 parent.addEventListener('bounds-changed', /*  Heavy listener here*/ );
 ````
 
+## Long Running Tests <a name="LongRunningTests"></a>
+Smaller leaks (such as strings in maps not being cleaned up, functions that do not retain much additional memory) may be quite difficult to detect at such small window volumes. In order to sniff out these leaks it is often useful to run longer running tests that create and destroy large numbers of windows over a long period of time.
+
+1. Take a baseline measurement as before
+1. Start an interval that creates / destroys Windows
+1. Sample the memory at 1, 5, 10, 60 mins. Be sure to check the browser memory each time as well. 
+
+Repeat the above with Applications and Notifications
 
 
-## The same but with frames... 
-
-## So whats a leak? 
 
 ## So I found a leak... 
 
