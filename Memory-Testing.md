@@ -102,6 +102,15 @@ Smaller leaks (such as strings in maps not being cleaned up, functions that do n
 
 1. Take a baseline measurement as before
 1. Start an interval that creates / destroys Windows
+````js
+// for windows
+setInterval(()=>{
+    var a = new fin.desktop.Window({name: ''+Math.random(), url: location.href, autoShow: true});
+    setTimeout(()=>{
+        a.close();
+    },2000);
+}, 3000);
+````
 1. Sample the memory at 1, 5, 10, 60 mins. Be sure to check the browser memory each time as well. 
 
 Repeat the above with Applications and Notifications
