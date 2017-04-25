@@ -3,6 +3,7 @@
 1. [Basic Memory Assessment](#BasicMemoryAssessment)
 1. [Listeners And Subscriptions](#ListenersAndSubscriptions)
 1. [Long Running Tests](#LongRunningTests)
+1. [Configuration Considerations](#ConfigurationConsiderations)
 1. [So I Found A Leak...](#SoIFoundALeak)
 1. [Future Improvements](#FutureImprovements)
 
@@ -74,8 +75,6 @@ while (notesNum--) {
 // take measurement after all closed 
 ````
 
-Consider the page that you are using to test. Does it have an `iframe`? If not, test the above with a pages that contain one or more `iframes`. Were the child windows CORS? If not, test the a above with CORS urls. Were the `iframes` CORS? 
-
 ## Listeners And Subscriptions <a name="ListenersAndSubscriptions"></a>
 If all is well at this point, the next thing to look at is our InterApplicationBus and event listeners. 
 
@@ -117,8 +116,13 @@ setInterval(()=>{
 
 Repeat the above with Applications and Notifications
 
+## Configuration Considerations <a name="ConfigurationConsiderations"></a>
+Consider the page that you are using to test. Does it have an `iframe`? If not, test the above with a page that contains one or more `iframes`. Were the child windows CORS? If not, test the a above with CORS urls. Were the `iframes` CORS? What happens if the pages that you load navigate before they close? What about if they navigate back? What if the `iframes` in a cross domain window navigates before the window itself closes or navigates? Can you think of any other cases that may cause issues? Do you see any patterns when they are issues? Document any findings here. Does automating this start to make more sense with this many configurations?  
+
 ## So I found a leak... <a name="SoIFoundALeak"></a>
-Investigate a bit. Can you identify the source using the [3 snapshot technique](https://addyosmani.com/blog/taming-the-unicorn-easing-javascript-memory-profiling-in-devtools/) or similar? Raise the issue with the team. **MAJOR LEAKS ARE RELEASE BLOCKERS**
+Investigate a bit. Can you identify the source using the [3 snapshot technique](https://addyosmani.com/blog/taming-the-unicorn-easing-javascript-memory-profiling-in-devtools/) or similar? Raise the issue with the team. Update any associated Jira tickets. Create a Jira ticket if one does not exist. 
+
+**LEAKS ARE RELEASE BLOCKERS**
 
 
 ## Future Improvements <a name="FutureImprovements"></a>
@@ -126,5 +130,5 @@ There are projects that may enable us to automate these, ideally this becomes an
 
 If you can think of any improvements to the process, please add to this doc / discuss with the team. 
 
-Everyone should keep memory leaks top of mind when adding / editing / reviewing code. For example: If you add a listener anywhere ensure that it will be released when no longer needed. If you making references to remote windows, ensure that you are cleaning the ref when the window closes. 
+Everyone should keep memory leaks top of mind when adding / editing / reviewing code. For example: If you add a listener anywhere ensure that it will be released when no longer needed. If you making references to remote windows, ensure that you are cleaning the ref when the window closes. OpenFin apps may run for days, leaks WILL create issues for us if we are not vigilant. 
  
