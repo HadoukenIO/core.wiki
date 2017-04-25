@@ -74,6 +74,8 @@ while (notesNum--) {
 // take measurement after all closed 
 ````
 
+Consider the page that you are using to test. Does it have an `iframe`? If not, test the above with a pages that contain one or more `iframes`. Were the child windows CORS? If not, test the a above with CORS urls. Were the `iframes` CORS? 
+
 ## Listeners And Subscriptions <a name="ListenersAndSubscriptions"></a>
 If all is well at this point, the next thing to look at is our InterApplicationBus and event listeners. 
 
