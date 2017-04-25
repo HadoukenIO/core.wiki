@@ -8,7 +8,7 @@
 1. [Future Improvements](#FutureImprovements)
 
 ## So What Is A Leak? <a name="SoWhatIsALeak"></a>
-Ideally any unwanted unreleased memory should be considered a leak. Realistically, due to variance in the tooling and imprecise measurements, "very close to no growth" is generally considered acceptable. For example, because we currently cannot snapshot the core (dev tools issues), we must rely on longer running tests to establish that memory grown is acceptable. A few MBs over long periods of time are OK, as long it plateaus in a reasonable range, its the unbounded growth that needs to be treated as a serious issue.
+Ideally any unwanted unreleased memory should be considered a leak. Realistically, due to variance in the tooling and imprecise measurements, "very close to no growth" is generally considered acceptable. For example, because we currently cannot snapshot the core (dev tools issues), we must rely on longer running tests to establish that memory grown is acceptable. A few MBs over long periods of time are OK, as long it plateaus in a reasonable range. Its the unbounded growth that needs to be treated as a serious issue.
 
 ## Basic Memory Assessment<a name="BasicMemoryAssessment"></a>
 * Start with an empty app and open the dev tools. 
