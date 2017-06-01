@@ -30,3 +30,10 @@ Example of an API message routed in a Runtime Mesh:
 | Runtime B | Executes x on entityKey               |
 | Runtime A | Routes response to original requester |
 
+## Code
+
+The Runtime Mesh is composed of a few moving parts: 
+* [Runtime P2P](https://github.com/openfin/runtime-p2p): Is responsible of maintaining the Entity Map. Abstracting connection and Identity resolution.
+* [Node Adapter](https://github.com/HadoukenIO/node-adapter): Is utilized by the Runtime P2P Module to marshal API messages from Runtime to Runtime.
+* [Port Discovery](https://github.com/HadoukenIO/core/blob/develop/src/browser/port_discovery.ts): Is used by the Runtime Core to discover other Runtimes and announce itself to listening Runtime.
+* [API Middleware](https://github.com/HadoukenIO/core/blob/develop/src/browser/api_protocol/api_handlers/mesh_middleware.ts): Is responsible for forwarding API requests to entities in the mesh and maintaining [existing API workflow](https://github.com/openfin/openfin/wiki/API-Protocol).
