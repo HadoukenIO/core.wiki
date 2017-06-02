@@ -2,7 +2,7 @@ Upon launching, OpenFin processes will join or initiate a full duplex connection
 
 The mesh will provide location transparency and migration transparency by means of a self healing distributed hash table.
 
-Any given runtime will be connected to N peers and local Map EM of know and unique entity keys and their location on the network, in the case of delivery failure the map will try to self heal and eventually fail if this entity is no longer present in the network (Application or connection close).
+Any given runtime will be connected to N peers and local Map EM of know and unique entity keys (Identity for the most part) and their location on the network, in the case of delivery failure the map will try to self heal and eventually fail if this entity is no longer present in the network (Application or connection close).
 
 Joining the runtime Mesh will involve leveraging the existing [Port Discovery protocol](https://github.com/openfin/runtime-core/wiki/Port-Discovery-Protocol) with small changes to allow peer runtimes to subscribe to Port Discovery Messages.
 
