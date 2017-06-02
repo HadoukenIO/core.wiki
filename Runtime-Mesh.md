@@ -94,3 +94,16 @@ portDiscovery.on('runtime/launched', (portInfo) => {
 ```
 
 * [API Middleware](https://github.com/HadoukenIO/core/blob/develop/src/browser/api_protocol/api_handlers/mesh_middleware.ts): Is responsible for forwarding API requests to entities in the mesh and maintaining [existing API workflow](https://github.com/openfin/openfin/wiki/API-Protocol).
+
+#### API Middleware as defined by hadoukenIO/core/mesh_middleware.ts
+
+```typescript
+//the following preprocessors are registered
+
+function registerMiddleware (requestHandler: RequestHandler<MessagePackage>): void {
+    requestHandler.addPreProcessor(subscriberEventMiddleware);
+    requestHandler.addPreProcessor(publishMiddleware);
+    requestHandler.addPreProcessor(sendMessageMiddleware);
+    requestHandler.addPreProcessor(ferryActionMiddleware);
+}
+```
