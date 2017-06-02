@@ -34,6 +34,63 @@ Example of an API message routed in a Runtime Mesh:
 
 The Runtime Mesh is composed of a few moving parts: 
 * [Runtime P2P](https://github.com/openfin/runtime-p2p): Is responsible of maintaining the Entity Map. Abstracting connection and Identity resolution.
+
+#### Exposes the ConnectionManager class:
+
+```typescript
+export interface PeerRuntime {
+    portInfo: PortInfo;
+    fin: Fin;
+    isDisconnected: boolean;
+    identity: Identity;
+}
+
+export interface IdentityAddress {
+    runtime: PeerRuntime;
+    runtimeKey: string;
+    identity: Identity;
+}
+
+export interface PortInfo {
+    version: any;
+    sslPort: number;
+    port: number;
+    requestedVersion?: string;
+    securityRealm?: string;
+    runtimeInformationChannel?: string;
+}
+
+export class ConnectionManager extends EventEmitter {
+
+    connectToRuntime(uuid: string, portInfo: PortInfo): Promise<PeerRuntime>;
+    get connections(): Array<PeerRuntime>;
+    resolveIdentity(identity: Identity) : Promise<IdentityAddress>;
+}
+```
+
 * [Node Adapter](https://github.com/HadoukenIO/node-adapter): Is utilized by the Runtime P2P Module to marshal API messages from Runtime to Runtime.
+
+#### Uses the Execute remote API call to forward API messages
+
+```typescript
+export class System {
+    public executeOnRemote(requestingIdentity: Identity, data: any): Promise<any>;
+}
+```
+
 * [Port Discovery](https://github.com/HadoukenIO/core/blob/develop/src/browser/port_discovery.ts): Is used by the Runtime Core to discover other Runtimes and announce itself to listening Runtime.
+
+#### Currently `wm_copydata` based, subscriptions are done in core/index.js
+
+```typescript
+//We subscribe to all port discovery messages from other runtimes.
+portDiscovery.on('runtime/launched', (portInfo) => {
+    connectionManager.connectToRuntime(`${myPortInfo.version}:${myPortInfo.port}`, portInfo)
+    .then((runtimePeer) => {
+         portDiscovery.broadcast(myPortInfo);
+    });
+
+});
+```
+
 * [API Middleware](https://github.com/HadoukenIO/core/blob/develop/src/browser/api_protocol/api_handlers/mesh_middleware.ts): Is responsible for forwarding API requests to entities in the mesh and maintaining [existing API workflow](https://github.com/openfin/openfin/wiki/API-Protocol).
