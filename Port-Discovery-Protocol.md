@@ -11,7 +11,8 @@ If a window with a class name `OPENFIN_ADAPTER_WINDOW` is found it will receive 
     port: number,
     requestedVersion: string (example: "stable", "beta", "alpha"),
     securityRealm: string,
-    runtimeInformationChannel: string
+    runtimeInformationChannel: string,
+    options: object (example: { "enable-multi-runtime": true, "v":1 }
 }
 ```
 
@@ -28,7 +29,8 @@ If the `runtime-information-channel-v6` argument was passed during launch then i
         port: number,
         requestedVersion: string (example: "stable", "beta", "alpha"),
         securityRealm: string,
-        runtimeInformationChannel: string
+        runtimeInformationChannel: string,
+        options: object (example: { "enable-multi-runtime": true, "v":1 }
     }
 }
 ```
