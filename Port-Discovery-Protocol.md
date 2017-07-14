@@ -12,7 +12,7 @@ If a window with a class name `OPENFIN_ADAPTER_WINDOW` is found it will receive 
     requestedVersion: string (example: "stable", "beta", "alpha"),
     securityRealm: string,
     runtimeInformationChannel: string,
-    options: object (example: { "enable-multi-runtime": true, "v":1 }
+    options: object (example: { "enable-multi-runtime": true, "v":1 })
 }
 ```
 
@@ -30,7 +30,7 @@ If the `runtime-information-channel-v6` argument was passed during launch then i
         requestedVersion: string (example: "stable", "beta", "alpha"),
         securityRealm: string,
         runtimeInformationChannel: string,
-        options: object (example: { "enable-multi-runtime": true, "v":1 }
+        options: object (example: { "enable-multi-runtime": true, "v":1 })
     }
 }
 ```
