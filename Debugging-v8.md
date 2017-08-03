@@ -1,3 +1,5 @@
+Source: https://github.com/openfin/runtime/blob/v8/develop/docs/tutorial/debugging-main-process-node-inspector.md
+
 Setting up:
 1. Install [Python 2.7](https://www.python.org/downloads/)
 2. `npm install node-gyp`
