@@ -2,7 +2,7 @@ _Source: https://github.com/openfin/runtime/blob/v8/develop/docs/tutorial/debugg
 
 ### Setting up:
 1. Install [Python 2.7](https://www.python.org/downloads/)
-2. `npm install node-gyp`
+2. `npm install -g node-gyp` **Try installing locally and mark here if it worked installing it locally**
 3. `npm install node-inspector`
 4. `npm install node-pre-gyp`
 5. `node_modules\\.bin\\node-pre-gyp --target=1.6.11 --runtime=electron --fallback-to-build --directory node_modules\\v8-debug\\ --dist-url=https://atom.io/download/atom-shell reinstall` (Windows)
