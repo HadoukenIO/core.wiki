@@ -1,5 +1,7 @@
 _Source: https://github.com/openfin/runtime/blob/v8/develop/docs/tutorial/debugging-main-process-node-inspector.md_
 
+_Note: compiled node-inspector for v8 works on v8, v7 and v6_
+
 ### Setting up:
 _Tested with Node v6.11.0_
 1. Install [Python 2.7](https://www.python.org/downloads/)
