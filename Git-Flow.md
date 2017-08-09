@@ -1,1 +1,0 @@
-![runtime-core git flow](https://cloud.githubusercontent.com/assets/5790216/20111120/1319cdd6-a5b5-11e6-8713-c49f86e98aa0.png)
