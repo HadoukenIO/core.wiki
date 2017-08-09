@@ -1,3 +1,3 @@
-Welcome to the **openfin*** wiki!
+Welcome to the **HadoukenIO*** wiki!
 
-The purpose is developer docs.
+Developer docs.
