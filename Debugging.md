@@ -1,4 +1,4 @@
-_Source: https://github.com/openfin/runtime/blob/v8/develop/docs/tutorial/debugging-main-process-node-inspector.md_
+_Source: https://github.com/electron/electron/blob/v1.6.11/docs/tutorial/debugging-main-process-node-inspector.md_
 
 **Note: this is a stripped-down version of instructions that works. If you experience problems, refer to the source above**
 
