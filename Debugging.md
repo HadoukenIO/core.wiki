@@ -13,7 +13,9 @@ _Source: https://github.com/electron/electron/blob/v1.6.11/docs/tutorial/debuggi
 2. Launch the installed node-inspector
 
 `ELECTRON_RUN_AS_NODE=true /Path/To/Built/Runtime/ExeFile/openfin.exe node_modules/node-inspector/bin/inspector.js`
+
 or, if your are running from a vanilla windows terminal
+
 `set ELECTRON_RUN_AS_NODE=true /Path/To/Built/Runtime/ExeFile/openfin.exe node_modules/node-inspector/bin/inspector.js`
 
 3. Console should read: `Visit http://127.0.0.1:8080/?port=5858 to start debugging`
