@@ -7,6 +7,31 @@
 | request-authorization | External connection| The externalconnection has written the token to the file given and now requests to runtime core to verify. |
 | authorization-response | Runtime core | The runtime core has verified that the file has been written with the token and the token corresponds with the uuid given. |
 
+### Options Objects:
+
+```typescript
+interface Identity {
+    uuid: string;
+    name?: string;
+    runtimeUuid?: string;
+}
+
+interface ExternalApplicationType {
+    type: string;
+    version: string;
+}
+
+interface RequestExternalAuthorizationOptions extends Identity {
+    type: string;
+    pid?: number;
+    authorizationToken?: string;
+    licenseKey?: string;
+    configUrl?: string;
+    client?: ExternalApplicationType;
+    runtimeClient: boolean;
+    nonPersistent: boolean;
+}
+```
 
 ### Sample exchange
 ##### External connection:
@@ -16,7 +41,15 @@
   "payload": {
     "uuid": "07731541-3ef9-4a50-a3c8-00fcc9ff0eac",
     "type": "file-token",
-    "authorizationToken": null
+    "authorizationToken": null,
+    "client": {
+      "version": "6.0.1.2-SNAPSHOT",
+      "type": "java"
+    },
+    "configUrl": "file:\/\/\/C:\/Users\/User\/AppData\/Local\/Temp\/OFJava-0f07bef2-7c57-45e5-9d15-cc5891ffaa5e5337411748996742407.json",
+    "licenseKey": "0f07bef2-7c57-45e5-9d15",
+    "pid": "13792",
+    "nonPersistent": false
   },
   "messageId": 0
 }
