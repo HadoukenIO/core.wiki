@@ -7,7 +7,7 @@
 | request-authorization | External connection| The externalconnection has written the token to the file given and now requests to runtime core to verify. |
 | authorization-response | Runtime core | The runtime core has verified that the file has been written with the token and the token corresponds with the uuid given. |
 
-### Options Objects:
+#### Options type definitions:
 
 ```typescript
 interface Identity {
