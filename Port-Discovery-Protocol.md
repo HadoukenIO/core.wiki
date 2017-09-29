@@ -4,15 +4,15 @@ Port discovery is the mechanism where the Runtime transmits its WS Port informat
 
 If a window with a class name `OPENFIN_ADAPTER_WINDOW` is found it will receive a WMCopyData message with the following payload:
 
-```javascript
+```typescript
 {
-    version: string,
-    sslPort: number (defaults to -1),
-    port: number,
-    requestedVersion: string (example: "stable", "beta", "alpha"),
-    securityRealm: string,
-    runtimeInformationChannel: string,
-    options: object //e.g., { "enable-multi-runtime": true, "v":1 })
+    version: string;
+    sslPort: number; //defaults to -1
+    port: number;
+    requestedVersion: string; //e.g, "stable", "beta", "alpha")
+    securityRealm: string;
+    runtimeInformationChannel: string;
+    options: any; //e.g., { "enable-multi-runtime": true, "v":1 })
 }
 ```
 
@@ -22,15 +22,15 @@ If the `runtime-information-channel-v6` argument was passed during launch then i
 
 ```javascript
 {
-    action: "runtime-information",
+    action: "runtime-information";
     payload: {
-        version: string,
-        sslPort: number (defaults to -1),
-        port: number,
-        requestedVersion: string (example: "stable", "beta", "alpha"),
-        securityRealm: string,
-        runtimeInformationChannel: string,
-        options: object //e.g.,  { "enable-multi-runtime": true, "v":1 })
+        version: string;
+        sslPort: number; //defaults to -1
+        port: number;
+        requestedVersion: string; //e.g., "stable", "beta", "alpha"
+        securityRealm: string;
+        runtimeInformationChannel: string;
+        options: any //e.g.,  { "enable-multi-runtime": true, "v":1 })
     }
 }
 ```
