@@ -18,7 +18,7 @@ interface Identity {
 
 interface ExternalApplicationType {
     type: string;
-    version: string;
+    version:any;
 }
 
 interface RequestExternalAuthorizationOptions extends Identity {
