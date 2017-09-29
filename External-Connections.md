@@ -17,8 +17,8 @@ interface Identity {
 }
 
 interface ExternalApplicationType {
-    type: string;
-    version:any;
+    type: 'dotnet' | 'java' | 'air' | 'node' | 'silverlight';
+    version: string;
 }
 
 interface RequestExternalAuthorizationOptions extends Identity {
