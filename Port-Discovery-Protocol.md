@@ -5,7 +5,7 @@ Port discovery is the mechanism where the Runtime transmits its WS Port informat
 If a window with a class name `OPENFIN_ADAPTER_WINDOW` is found it will receive a WMCopyData message with the following payload:
 
 ```typescript
-{
+interface PortDiscovery {
     version: string;
     sslPort: number; //defaults to -1
     port: number;
@@ -20,17 +20,9 @@ If a window with a class name `OPENFIN_ADAPTER_WINDOW` is found it will receive 
 
 If the `runtime-information-channel-v6` argument was passed during launch then its value will be used as the pipe name for a `chromeIpc` send message containing the following payload:
 
-```javascript
-{
+```typescript
+interface NamedPipesPortDiscovery {
     action: "runtime-information";
-    payload: {
-        version: string;
-        sslPort: number; //defaults to -1
-        port: number;
-        requestedVersion: string; //e.g., "stable", "beta", "alpha"
-        securityRealm: string;
-        runtimeInformationChannel: string;
-        options: any //e.g.,  { "enable-multi-runtime": true, "v":1 })
-    }
+    payload: PortDiscovery
 }
 ```
