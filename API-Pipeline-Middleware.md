@@ -44,3 +44,20 @@ requestHandler.addHandler((msg: MessagePackage, next: () => void) => {
     }
 });
 ```
+
+#### Adding Middleware Data to Message via Locals Property
+To add data to the message package in a Pre-processor for use in a handler or later pre-processor call next() with the desired data in an object with a named property.  See example below from mesh_middleware.ts:
+```typescript
+   const locals = { aggregate: externalRuntimeData };
+   next(locals);
+```
+This object is added to the message package in the locals property in the mkNext function in base_handler.ts:
+```typescript
+private mkNext(fn: any, msg: any) {
+    return (locals?: any) => {
+        // Add any middleware data to the message in locals property to be utilized in the api handlers
+        if (locals) {
+            msg.data.locals = msg.data.locals ? Object.assign(msg.data.locals, locals) : locals;
+        }
+```
+
