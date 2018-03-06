@@ -60,7 +60,8 @@ On the ack from core, return channel for the client to send service messages (se
 }
 ````
 
-### Ack message back to client/service via the core from client/service (ack to above dispatch call).  This shape is sent in `ackToSender` object in the incoming `process-service-action` message (inside the payload above).
+### Ack message back to client/service via the core from client/service (ack to above dispatch call).  
+This shape is sent in `ackToSender` object in the incoming `process-service-action` message (inside the payload above).
 ````js
 {
     action: 'service-ack',
