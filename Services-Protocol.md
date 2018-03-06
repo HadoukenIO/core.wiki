@@ -7,6 +7,7 @@
 }
 ````
 ### Call to register service: `fin.desktop.Service.register`
+On the ack from core, return channel for the service to send service messages (see `javascript-adapter`)
 ````js
 {
     action: 'register-service',
@@ -16,6 +17,7 @@
 ## All other calls have the action: `send-service-message`
 
 ### Call from client to connect to service: `fin.desktop.Service.connect(options)`
+On the ack from core, return channel for the client to send service messages (see `javascript-adapter`)
 ````js
 {
     action: 'send-service-message',
