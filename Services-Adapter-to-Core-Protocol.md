@@ -25,7 +25,7 @@ On the ack from core, return channel for the client to send service messages (se
         connectAction: true,
         wait?: bool, // options.wait (optional - default to true in adapter if undefined)
         uuid: string, // options.uuid (uuid of service - mandatory)
-        payload?: string | {} // options.payload
+        payload?: any // options.payload
     }
     ...
 }
