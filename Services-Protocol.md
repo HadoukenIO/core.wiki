@@ -6,7 +6,7 @@
     payload: any // generally an object with options/parameters (undefined if not mentioned in calls below)
 }
 ````
-### Call to register service: `fin.desktop.Service.register`
+### Call to register service: `fin.desktop.Service.register()`
 On the ack from core, return channel for the service to send service messages (see `javascript-adapter`)
 ````js
 {
