@@ -9,10 +9,10 @@ interface PortDiscovery {
     version: string;
     sslPort: number; //defaults to -1
     port: number;
-    requestedVersion: string; //e.g, "stable", "beta", "alpha")
+    requestedVersion: string; //e.g, "stable", "beta", "alpha"
     securityRealm: string;
     runtimeInformationChannel: string;
-    options: any; //e.g., { "enable-multi-runtime": true, "v":1 })
+    options: any; //e.g., { "enable-multi-runtime": true, "v":1 }
 }
 ```
 
