@@ -56,17 +56,6 @@ OnOutgoingMessage
 ```
 
 ### Sample unsuccessful exchange 
-##### Requesting entity:
-``` javascript
-{
-  "action": "ack",
-  "correlationId": 1,
-  "payload": {
-    "success": true
-  }
-}
-```
-
 ##### Response from OpenFin Core:
 ``` javascript
 {
