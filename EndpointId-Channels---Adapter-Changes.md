@@ -32,9 +32,15 @@ In `processChannelMessage`, we determine what bus (ChannelClient or ChannelProvi
 - If neither, that means this message is coming from an old Provider, so we are the Client. Use the `endpointIdMap` to pull from `clientMap`. 
 
 Thus, depending on the sender, `intendedTargetIdentity` will fulfill this shape:
+
 intendedTargetIdentity: {
+
     uuid: string, 
+
     name: string, 
+
     channelId?: string, 
+
     endpointId?: string
+
 }
