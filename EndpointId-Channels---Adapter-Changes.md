@@ -9,7 +9,7 @@ From an adapter perspective, this requires changes, especially in `processChanne
 
 I'll explain them below
 
-### **B) Route to the proper map depending on the `intendedTargetIdentity`**
+#### **A) Create new maps for Clients, Providers, and Legacy Connections**
 In the js-adapter, we now maintain 3 maps.
 1. providerMap: Map<string, ChannelProvider>;
  - Here, we map the `channelId` to the instance of the ChannelProvider. This is set in the `create` call. 
@@ -19,7 +19,7 @@ In the js-adapter, we now maintain 3 maps.
  - Here, we map `${channelId}/${uuid}/${name}` to the `endpointId`. This is for dispatch calls that come in without an `endpointId`, a.k.a. dispatches from a Legacy Provider. This is set in the `connect` call.
 
 
-### **B) Route to the proper map depending on the `intendedTargetIdentity`**
+#### **B) Route to the proper map depending on the `intendedTargetIdentity`**
 In `processChannelMessage`, we determine what bus (ChannelClient or ChannelProvider) to hit based on the `intendedTargetIdentity`. 
 - If `intendedTargetIdentity.channelId`, that means this message is coming from the Client, so we are the Provider. Pull from `providerMap`.
 - If `intendedTargetIdentity.endpointId`, that means this message is coming from the Provider, so we are the Client. Pull from `clientMap`.
