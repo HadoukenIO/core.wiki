@@ -1,4 +1,4 @@
-The js-adapter and core changes can be seen here: https://gitlab.com/openfin/core/-/merge_requests/1258/diffs
+``The js-adapter and core changes can be seen here: https://gitlab.com/openfin/core/-/merge_requests/1258/diffs
 
 In the newest v.50 release, we will be updating the Channel API to give Client Connections a unique identifier, called an `endpointId`. This allows multiple Clients in the same context to connect to a single Provider, and also allows for a Provider and Client in the same context. 
 
@@ -35,14 +35,14 @@ In `processChannelMessage`, we determine what bus (ChannelClient or ChannelProvi
 
 Thus, depending on the sender, `intendedTargetIdentity` will fulfill this shape:
 
-`{
+`{`
 
-uuid: string, 
+`uuid: string, `
 
-name: string, 
+`name: string, `
 
-channelId?: string, 
+`channelId?: string, `
 
-endpointId?: string
+`endpointId?: string`
 
-}`
+`}`
