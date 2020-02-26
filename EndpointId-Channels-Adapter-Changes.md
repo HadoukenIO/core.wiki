@@ -35,14 +35,12 @@ In `processChannelMessage`, we determine what bus (ChannelClient or ChannelProvi
 
 Thus, depending on the sender, `intendedTargetIdentity` will fulfill this shape:
 
-`{`
+```typescript
+{
+uuid: string,
+name: string,
+channelId?: string,
+endpointId?: string
+}
+```
 
-`uuid: string,`
-
-`name: string, `
-
-`channelId?: string, `
-
-`endpointId?: string`
-
-`}`
