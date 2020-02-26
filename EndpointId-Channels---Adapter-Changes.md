@@ -9,8 +9,8 @@ From an adapter perspective, this requires changes, especially in `processChanne
 
 I'll explain them below
 
-**### A) Create new maps for Clients, Providers, and Legacy Connections**
-In the js-adapter now, we maintain 3 maps.
+### **B) Route to the proper map depending on the `intendedTargetIdentity`**
+In the js-adapter, we now maintain 3 maps.
 1. providerMap: Map<string, ChannelProvider>;
  - Here, we map the `channelId` to the instance of the ChannelProvider. This is set in the `create` call. 
 2. clientMap: Map<string, ChannelClient>;
