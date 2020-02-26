@@ -20,6 +20,7 @@ In the js-adapter, we now maintain 3 maps.
 3. endpointIdMap: Map<string, string>;
  - Here, we map `${channelId}/${uuid}/${name}` to the `endpointId`. This is for dispatch calls that come in without an `endpointId`, a.k.a. dispatches from a Legacy Provider. This is set in the `connect` call.
 
+-----
 
 #### **B) Route to the proper map depending on the `intendedTargetIdentity`**
 In `processChannelMessage`, we determine what bus (ChannelClient or ChannelProvider) to hit based on the `intendedTargetIdentity`. 
