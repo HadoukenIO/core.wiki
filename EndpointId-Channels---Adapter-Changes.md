@@ -14,12 +14,13 @@ I'll explain them below
 #### **A) Create new maps for Clients, Providers, and Legacy Connections**
 In the js-adapter, we now maintain 3 maps.
 
-_providerMap: Map<string, ChannelProvider>;_
+_providerMap: Map<string, ChannelProvider>_
  - Here, we map the `channelId` to the instance of the ChannelProvider. This is set in the `create` call. 
 
-**clientMap: Map<string, ChannelClient>;**
+_clientMap: Map<string, ChannelClient>_
  - Here, we map the `endpointId` to the instance of the ChannelClient. This is set in the `connect` call. 
-3. endpointIdMap: Map<string, string>;
+
+_endpointIdMap: Map<string, string>_
  - Here, we map `${channelId}/${uuid}/${name}` to the `endpointId`. This is for dispatch calls that come in without an `endpointId`, a.k.a. dispatches from a Legacy Provider. This is set in the `connect` call.
 
 -----
