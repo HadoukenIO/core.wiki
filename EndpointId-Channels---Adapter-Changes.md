@@ -9,6 +9,8 @@ From an adapter perspective, this requires changes, especially in `processChanne
 
 I'll explain them below
 
+-----
+
 #### **A) Create new maps for Clients, Providers, and Legacy Connections**
 In the js-adapter, we now maintain 3 maps.
 1. providerMap: Map<string, ChannelProvider>;
