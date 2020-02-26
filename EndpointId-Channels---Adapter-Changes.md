@@ -4,12 +4,12 @@ Clients don't have to handle the `endpointId`s manually, but if a Provider would
 
 From an adapter perspective, this requires changes, especially in `processChannelMessage`, the function that receives the `dispatch` call. Previously, only one connection at a time could be registered for a `channel`, so you would simply process the incoming action for whatever `channelId` was coming in. However, because we can have multiple connections, there are two primary changes that need to be made:
 
-A) Create new maps for Clients, Providers, and Legacy Connections
-B) Route to the proper map depending on the `intendedTargetIdentity`
+### **A) Create new maps for Clients, Providers, and Legacy Connections**
+### **B) Route to the proper map depending on the `intendedTargetIdentity`**
 
 I'll explain them below
 
-A) Create new maps for Clients, Providers, and Legacy Connections
+**### A) Create new maps for Clients, Providers, and Legacy Connections**
 In the js-adapter now, we maintain 3 maps.
 1. providerMap: Map<string, ChannelProvider>;
  - Here, we map the `channelId` to the instance of the ChannelProvider. This is set in the `create` call. 
@@ -19,7 +19,7 @@ In the js-adapter now, we maintain 3 maps.
  - Here, we map `${channelId}/${uuid}/${name}` to the `endpointId`. This is for dispatch calls that come in without an `endpointId`, a.k.a. dispatches from a Legacy Provider. This is set in the `connect` call.
 
 
-B) Route to the proper map depending on the `intendedTargetIdentity`
+### **B) Route to the proper map depending on the `intendedTargetIdentity`**
 In `processChannelMessage`, we determine what bus (ChannelClient or ChannelProvider) to hit based on the `intendedTargetIdentity`. 
 - If `intendedTargetIdentity.channelId`, that means this message is coming from the Client, so we are the Provider. Pull from `providerMap`.
 - If `intendedTargetIdentity.endpointId`, that means this message is coming from the Provider, so we are the Client. Pull from `clientMap`.
